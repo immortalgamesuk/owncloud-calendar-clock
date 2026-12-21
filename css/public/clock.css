@@ -1,0 +1,594 @@
+/**
+ * Calendar App - Clock view styles
+ *
+ * The calendar is shown as a round clock. The classic FullCalendar grid
+ * keeps running underneath (it loads the events) but is hidden while the
+ * clock is shown.
+ */
+
+/* Hide the classic grid in clock mode, but keep it laid out so it still loads events */
+#app-content.cal-clock-mode #fullcalendar {
+	visibility: hidden;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 100%;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+#app-content .cal-clock {
+	display: none;
+}
+
+#app-content.cal-clock-mode .cal-clock {
+	display: flex;
+}
+
+#app-content.cal-clock-mode {
+	background: radial-gradient(circle at 50% 45%, #f7f9fc 0%, #e6ebf2 100%);
+}
+
+.cal-clock {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	flex-direction: column;
+	align-items: stretch;
+	outline: none;
+	font-family: inherit;
+	color: #1d2d44;
+	user-select: none;
+}
+
+/* Toolbar */
+.cal-clock-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 150px 6px 16px;
+	flex: 0 0 auto;
+}
+
+.cal-clock-nav,
+.cal-clock-levels,
+.cal-clock-layers {
+	display: flex;
+	gap: 0;
+}
+
+.cal-clock .cal-clock-btn {
+	margin: 0;
+	min-height: 32px;
+	padding: 5px 12px;
+	border: 1px solid #d3dae4;
+	background: #fff;
+	color: #1d2d44;
+	font-size: 13px;
+	cursor: pointer;
+	border-radius: 0;
+}
+
+.cal-clock .cal-clock-btn + .cal-clock-btn {
+	border-left: none;
+}
+
+.cal-clock .cal-clock-btn:first-child {
+	border-radius: 4px 0 0 4px;
+}
+
+.cal-clock .cal-clock-btn:last-child {
+	border-radius: 0 4px 4px 0;
+}
+
+.cal-clock .cal-clock-btn:hover {
+	background: #f0f4f9;
+}
+
+.cal-clock .cal-clock-btn.active {
+	background: #0082c9;
+	border-color: #0082c9;
+	color: #fff;
+}
+
+.cal-clock-nav .cal-clock-btn[data-act="prev"],
+.cal-clock-nav .cal-clock-btn[data-act="next"] {
+	font-size: 20px;
+	line-height: 18px;
+	padding: 5px 11px;
+}
+
+.cal-clock-crumbs {
+	flex: 1 1 auto;
+	text-align: center;
+	font-size: 18px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cal-clock-crumbs a {
+	color: #0082c9;
+	text-decoration: none;
+}
+
+.cal-clock-crumbs a:hover {
+	text-decoration: underline;
+}
+
+.cal-clock-crumbs strong {
+	font-weight: 600;
+}
+
+.cal-clock-sep {
+	margin: 0 8px;
+	color: #9aa6b5;
+}
+
+/* Clock and clock / classic toggle */
+.cal-clock-stage {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cal-clock-svg {
+	width: 100%;
+	height: 100%;
+	max-width: 100%;
+	max-height: 100%;
+	display: block;
+	overflow: visible;
+}
+
+.cal-clock-hint {
+	flex: 0 0 auto;
+	text-align: center;
+	font-size: 12px;
+	color: #7a8799;
+	padding: 4px 8px 10px;
+}
+
+#app-content .cal-clock-toggle {
+	position: absolute;
+	top: 10px;
+	right: 16px;
+	z-index: 20;
+	margin: 0;
+	min-height: 32px;
+	padding: 5px 14px;
+	border: 1px solid #d3dae4;
+	border-radius: 16px;
+	background: #fff;
+	color: #1d2d44;
+	font-size: 13px;
+	cursor: pointer;
+	box-shadow: 0 1px 4px rgba(29, 45, 68, 0.12);
+}
+
+#app-content .cal-clock-toggle:hover {
+	background: #f0f4f9;
+}
+
+#app-content:not(.cal-clock-mode) .cal-clock-toggle {
+	top: auto;
+	bottom: 16px;
+}
+
+/* Bezel and ring */
+.cal-clock-bezel {
+	fill: #ffffff;
+	stroke: #d3dae4;
+	stroke-width: 2;
+}
+
+.cal-clock-ring-bg {
+	fill: #fbfcfe;
+	stroke: #e1e6ee;
+	stroke-width: 1;
+	fill-rule: evenodd;
+}
+
+.cal-clock-shade {
+	fill: #eef2f7;
+}
+
+.cal-clock-today {
+	fill: #fff7c2;
+}
+
+.cal-clock-guide {
+	stroke: #e1e6ee;
+	stroke-width: 1;
+}
+
+.cal-clock-tick-minor {
+	stroke: #b5bfcc;
+	stroke-width: 1.5;
+}
+
+.cal-clock-tick-major {
+	stroke: #6b7a8f;
+	stroke-width: 2.5;
+}
+
+.cal-clock-tick-big {
+	stroke: #1d2d44;
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+
+.cal-clock-label {
+	fill: #4a5a70;
+	font-size: 22px;
+	text-anchor: middle;
+	dominant-baseline: central;
+}
+
+.cal-clock-label-small {
+	font-size: 17px;
+}
+
+.cal-clock-label-big {
+	fill: #1d2d44;
+	font-weight: 700;
+	font-size: 26px;
+}
+
+.cal-clock-label-today {
+	fill: #0082c9;
+	font-weight: 700;
+}
+
+.cal-clock-hover {
+	fill: rgba(0, 130, 201, 0.10);
+	stroke: rgba(0, 130, 201, 0.45);
+	stroke-width: 2;
+	pointer-events: none;
+}
+
+/* Events */
+.cal-clock-event {
+	stroke: #ffffff;
+	stroke-width: 1.5;
+	opacity: 0.92;
+	cursor: pointer;
+	transition: opacity 0.15s;
+}
+
+.cal-clock-event:hover {
+	opacity: 1;
+	stroke: #1d2d44;
+	stroke-width: 2.5;
+}
+
+.cal-clock-empty {
+	fill: #9aa6b5;
+	font-size: 20px;
+	text-anchor: middle;
+	dominant-baseline: central;
+	font-style: italic;
+}
+
+/* "Now" pointer on the ring */
+.cal-clock-now {
+	pointer-events: none;
+}
+
+.cal-clock-now line {
+	stroke: #e9322d;
+	stroke-width: 3;
+	stroke-dasharray: 6 5;
+}
+
+.cal-clock-now circle {
+	fill: #e9322d;
+	stroke: #fff;
+	stroke-width: 3;
+}
+
+/* Centre face with the server time */
+.cal-clock-face {
+	pointer-events: none;
+}
+
+.cal-clock-face-bg {
+	stroke: #1d2d44;
+	stroke-width: 5;
+}
+
+.cal-clock-face-major {
+	stroke: #1d2d44;
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+
+.cal-clock-face-minor {
+	stroke: #9aa6b5;
+	stroke-width: 1.5;
+}
+
+.cal-clock-face-num {
+	fill: #1d2d44;
+	font-size: 24px;
+	font-weight: 600;
+	text-anchor: middle;
+	dominant-baseline: central;
+}
+
+.cal-clock-face-label {
+	fill: #7a8799;
+	font-size: 13px;
+	letter-spacing: 2px;
+	text-anchor: middle;
+}
+
+.cal-clock-digital {
+	fill: #1d2d44;
+	font-size: 34px;
+	font-weight: 600;
+	text-anchor: middle;
+	font-variant-numeric: tabular-nums;
+}
+
+.cal-clock-digital-date {
+	fill: #4a5a70;
+	font-size: 15px;
+	text-anchor: middle;
+}
+
+.cal-clock-hand {
+	stroke: #1d2d44;
+	stroke-linecap: round;
+}
+
+.cal-clock-hand-hour {
+	stroke-width: 12;
+}
+
+.cal-clock-hand-minute {
+	stroke-width: 7;
+}
+
+.cal-clock-hand-second line {
+	stroke: #e9322d;
+	stroke-width: 3;
+}
+
+.cal-clock-hand-second circle {
+	fill: #e9322d;
+}
+
+.cal-clock-pin {
+	fill: #fff;
+}
+
+/* Zoom and move animations (SVG transform origin is the clock centre) */
+.cal-clock-ring {
+	transform-origin: 0 0;
+}
+
+.cal-clock-anim-in {
+	animation: cal-clock-zoom-in 0.35s ease-out;
+}
+
+.cal-clock-anim-out {
+	animation: cal-clock-zoom-out 0.35s ease-out;
+}
+
+.cal-clock-anim-next {
+	animation: cal-clock-spin-next 0.35s ease-out;
+}
+
+.cal-clock-anim-prev {
+	animation: cal-clock-spin-prev 0.35s ease-out;
+}
+
+.cal-clock-bump {
+	animation: cal-clock-bump 0.25s ease-in-out;
+}
+
+@keyframes cal-clock-zoom-in {
+	from { transform: scale(0.55); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes cal-clock-zoom-out {
+	from { transform: scale(1.5); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes cal-clock-spin-next {
+	from { transform: rotate(-25deg); opacity: 0; }
+	to { transform: rotate(0); opacity: 1; }
+}
+
+@keyframes cal-clock-spin-prev {
+	from { transform: rotate(25deg); opacity: 0; }
+	to { transform: rotate(0); opacity: 1; }
+}
+
+@keyframes cal-clock-bump {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(0.97); }
+}
+
+/* Moon, Western zodiac and Chinese zodiac rings */
+.cal-clock .cal-clock-layers .cal-clock-btn {
+	color: #7a8799;
+}
+
+.cal-clock .cal-clock-layers .cal-clock-btn.active {
+	background: #1d2d44;
+	border-color: #1d2d44;
+	color: #fff;
+}
+
+.cal-clock-band-cell,
+.cal-clock-band-bg {
+	stroke: none;
+	fill-rule: evenodd;
+}
+
+.cal-clock-band-moon .cal-clock-band-bg {
+	fill: #22344d;
+}
+
+.cal-clock-band-moon .cal-clock-band-cell {
+	fill: transparent;
+}
+
+.cal-clock-band-moon .cal-clock-band-cell:hover {
+	fill: rgba(255, 255, 255, 0.08);
+}
+
+.cal-clock-band-moon .cal-clock-moon-key {
+	fill: #33496a;
+}
+
+.cal-clock-moon-dark {
+	fill: #3d5272;
+	stroke: #5b7192;
+	stroke-width: 1;
+}
+
+.cal-clock-moon-lit {
+	fill: #f6efc8;
+}
+
+.cal-clock-moon-quarter {
+	fill: #9fb2cc;
+}
+
+.cal-clock-z-fire { fill: #fbe1d3; }
+.cal-clock-z-earth { fill: #e3eed3; }
+.cal-clock-z-air { fill: #faf1c9; }
+.cal-clock-z-water { fill: #d8e9f7; }
+
+.cal-clock-cz-a { fill: #f8d9d4; }
+.cal-clock-cz-a.cal-clock-cz-alt { fill: #f3cbc4; }
+.cal-clock-cz-b { fill: #f9ebc8; }
+.cal-clock-cz-b.cal-clock-cz-alt { fill: #f3e0b2; }
+
+.cal-clock-s-spring { fill: #dff1dc; }
+.cal-clock-s-summer { fill: #fff0b8; }
+.cal-clock-s-autumn { fill: #f8dcc4; }
+.cal-clock-s-winter { fill: #dde8f5; }
+
+.cal-clock-solstice line {
+	stroke: #d9822b;
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.cal-clock-solstice circle {
+	fill: #f5b335;
+	stroke: #fff;
+	stroke-width: 2;
+}
+
+.cal-clock-band-seasons .cal-clock-band-cell:hover,
+.cal-clock-band-zodiac .cal-clock-band-cell:hover,
+.cal-clock-band-chinese .cal-clock-band-cell:hover {
+	filter: brightness(0.95);
+}
+
+.cal-clock-band-edge {
+	stroke: rgba(29, 45, 68, 0.25);
+	stroke-width: 1.5;
+	pointer-events: none;
+}
+
+.cal-clock-band-edge-strong {
+	stroke: #b8312c;
+	stroke-width: 3;
+}
+
+.cal-clock-band-labels {
+	pointer-events: none;
+}
+
+.cal-clock-band-text {
+	fill: #1d2d44;
+	font-weight: 600;
+	text-anchor: middle;
+}
+
+.cal-clock-band-text-dim {
+	font-weight: 400;
+	fill: #4a5a70;
+}
+
+.cal-clock-band-moon .cal-clock-band-text {
+	fill: #f6efc8;
+}
+
+.cal-clock-band-moon .cal-clock-band-text-dim {
+	fill: #b9c6d8;
+}
+
+.cal-clock-moon {
+	cursor: default;
+}
+
+/* Event tooltip */
+.cal-clock-tip {
+	display: none;
+	position: absolute;
+	z-index: 30;
+	max-width: 280px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: #1d2d44;
+	color: #fff;
+	font-size: 13px;
+	line-height: 1.45;
+	pointer-events: none;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.cal-clock-tip span {
+	color: #c9d3e0;
+}
+
+.cal-clock-tip .cal-clock-tip-dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	margin-right: 6px;
+	vertical-align: middle;
+}
+
+@media only screen and (max-width: 768px) {
+	.cal-clock-toolbar {
+		flex-wrap: wrap;
+		padding-right: 16px;
+		padding-top: 50px;
+	}
+	.cal-clock-crumbs {
+		order: -1;
+		flex-basis: 100%;
+	}
+	.cal-clock-layers {
+		flex-basis: 100%;
+		justify-content: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cal-clock-anim-in,
+	.cal-clock-anim-out,
+	.cal-clock-anim-next,
+	.cal-clock-anim-prev,
+	.cal-clock-bump {
+		animation: none;
+	}
+}

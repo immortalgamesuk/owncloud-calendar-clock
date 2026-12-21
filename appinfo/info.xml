@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<info>
+	<id>calendarclock</id>
+	<namespace>CalendarClock</namespace>
+	<name>Calendar Clock</name>
+	<summary>A clock-style calendar app for ownCloud</summary>
+	<description>Calendar Clock is a user interface for ownCloud's CalDAV server that shows your calendar as a round clock, with the server time in the middle and mouse-wheel zoom through days, months and years. Easily sync events from various devices with your ownCloud and edit them online.
+
+* **Integration with other ownCloud apps!** Currently Contacts - more to come.
+* **WebCal Support!** Want to see your favorite team’s matchdays in your calendar? No problem!
+* **Attendees!** Invite people to your events.
+</description>
+	<version>2.3.0</version>
+	<licence>AGPL</licence>
+	<author>Georg Ehrke, Raghu Nayyar, Bernhard Fröhler, Julian Müller, Carl Reed (contributor)</author>
+	<dependencies>
+		<owncloud min-version="11" max-version="11" />
+		<php min-version="8.3" />
+	</dependencies>
+	<documentation>
+		<user>https://doc.owncloud.com/webui/next/classic_ui/pim/</user>
+	</documentation>
+	<category>productivity</category>
+	<screenshot>https://raw.githubusercontent.com/owncloud/screenshots/master/calendar/screenshot.png</screenshot>
+	<website>https://github.com/owncloud/calendar/</website>
+	<bugs>https://github.com/owncloud/calendar/issues</bugs>
+	<repository type="git">https://github.com/owncloud/calendar.git</repository>
+</info>
